@@ -109,32 +109,32 @@ public class BitcoinChartPresenterImpl implements BitcoinChartPresenter, Service
         }
     }
 
-    private void prepareDateForChart(List<Bitcoin> list) {
+    private void prepareDataForChart(List<Bitcoin> list) {
         Date time = new Date();
         SimpleDateFormat dateFormat = new SimpleDateFormat("MMM dd\nyyyy");
-        SimpleDateFormat dateFormatPlutTime = new SimpleDateFormat("hh:mm\nMMM dd\nyyyy");
+        SimpleDateFormat dateFormatPlusTime = new SimpleDateFormat("hh:mm\nMMM dd\nyyyy");
         List<String> xValues = new ArrayList<>();
         List<Float> yValues = new ArrayList<>();
         for (int i = 0; i < list.size(); i++) {
             Bitcoin bitcoin = list.get(i);
             time.setTime(bitcoin.getUnixTimeStamp() * 1000);
-            String formatedTime;
+            String formattedTime;
             if (i > list.size()-4) {
                 //for last 3 elements show hours and minutes
-                formatedTime = dateFormatPlutTime.format(time);
+                formattedTime = dateFormatPlusTime.format(time);
             } else {
-                formatedTime = dateFormat.format(time);
+                formattedTime = dateFormat.format(time);
             }
 
-            xValues.add(formatedTime);
+            xValues.add(formattedTime);
 
             yValues.add(bitcoin.getPrice());
         }
         view.showBitcoinList(yValues, xValues);
-        setChageOfDynamics(yValues);
+        setChangeOfDynamics(yValues);
     }
 
-    private void setChageOfDynamics(List<Float> yValues) {
+    private void setChangeOfDynamics(List<Float> yValues) {
         for (int i = yValues.size()-1; i > 1; i--) {
             float iLast = yValues.get(i);
             float iPrev = yValues.get(i-1);
@@ -193,7 +193,7 @@ public class BitcoinChartPresenterImpl implements BitcoinChartPresenter, Service
         @Override
         public void onLoadFinished(Loader<Cursor> loader, Cursor cursor) {
             List<Bitcoin> list = model.retrieveBitcoinsFromCursor(cursor);
-            prepareDateForChart(list);
+            prepareDataForChart(list);
         }
 
         @Override
